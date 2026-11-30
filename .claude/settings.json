@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "chassis@chassis": true
+  },
+  "agent": "chassis:orchestrator"
+}

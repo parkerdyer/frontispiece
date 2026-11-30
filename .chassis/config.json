@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "records": {
+    "checkup": {
+      "date": "2026-11-30",
+      "plugin": "26.11.1"
+    }
+  },
+  "gate": {
+    "command": "npm run build --workspace backend && npm test --workspace backend"
+  },
+  "guards": {
+    "branch": true,
+    "conflictMarkers": true
+  }
+}
