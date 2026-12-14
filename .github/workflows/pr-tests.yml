@@ -1,0 +1,54 @@
+name: PR tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-tests:
+    name: pr-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/frontispiece
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/frontispiece
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: frontispiece
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate Prisma client
+        working-directory: backend
+        run: npx prisma generate
+      - name: Build
+        run: npm run build -w backend
+      - name: Lint
+        run: npm run lint:check -w backend
+      - name: Unit tests
+        run: npm test -w backend
+      - name: End-to-end tests
+        run: npm run test:e2e -w backend
