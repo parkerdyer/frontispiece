@@ -21,6 +21,10 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
+## Follow-ups
+
+- ISBN normalization: `Book.isbn13` is stored as given. When the API is added, normalize input (strip hyphens, convert ISBN-10 to ISBN-13) at the input layer before writing `isbn13`.
+
 ## Description
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.

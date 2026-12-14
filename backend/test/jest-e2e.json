@@ -1,9 +1,32 @@
 {
-  "moduleFileExtensions": ["js", "json", "ts"],
   "rootDir": ".",
-  "testEnvironment": "node",
-  "testRegex": ".e2e-spec.ts$",
-  "transform": {
-    "^.+\\.(t|j)s$": "ts-jest"
-  }
+  "projects": [
+    {
+      "displayName": "app",
+      "moduleFileExtensions": ["js", "json", "ts"],
+      "rootDir": "<rootDir>",
+      "testEnvironment": "node",
+      "testRegex": "app\\.e2e-spec\\.ts$",
+      "transform": {
+        "^.+\\.(t|j)s$": "<rootDir>/ts-jest-import-meta.js"
+      },
+      "moduleNameMapper": {
+        "^(\\.{1,2}/.*)\\.js$": "$1"
+      }
+    },
+    {
+      "displayName": "db",
+      "moduleFileExtensions": ["js", "json", "ts"],
+      "rootDir": "<rootDir>",
+      "testEnvironment": "node",
+      "globalSetup": "<rootDir>/global-setup.js",
+      "testRegex": "library-schema\\.e2e-spec\\.ts$",
+      "transform": {
+        "^.+\\.(t|j)s$": "<rootDir>/ts-jest-import-meta.js"
+      },
+      "moduleNameMapper": {
+        "^(\\.{1,2}/.*)\\.js$": "$1"
+      }
+    }
+  ]
 }
